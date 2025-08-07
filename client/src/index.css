@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(223, 47%, 11%);
+  --foreground: hsl(0, 0%, 100%);
+  --card: hsl(235, 16%, 15%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --popover: hsl(235, 16%, 15%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --primary: hsl(340, 100%, 65%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(142, 71%, 50%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(235, 16%, 20%);
+  --muted-foreground: hsl(0, 0%, 60%);
+  --accent: hsl(291, 65%, 55%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(235, 16%, 20%);
+  --input: hsl(235, 16%, 20%);
+  --ring: hsl(340, 100%, 65%);
+  --chart-1: hsl(340, 100%, 65%);
+  --chart-2: hsl(142, 71%, 50%);
+  --chart-3: hsl(291, 65%, 55%);
+  --chart-4: hsl(45, 93%, 47%);
+  --chart-5: hsl(200, 98%, 39%);
+  --surface: hsl(235, 16%, 15%);
+  --surface-light: hsl(235, 16%, 20%);
+  --dark: hsl(223, 47%, 11%);
+  --font-inter: 'Inter', sans-serif;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: hsl(223, 47%, 11%);
+  --foreground: hsl(0, 0%, 100%);
+  --card: hsl(235, 16%, 15%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --popover: hsl(235, 16%, 15%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --primary: hsl(340, 100%, 65%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(142, 71%, 50%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(235, 16%, 20%);
+  --muted-foreground: hsl(0, 0%, 60%);
+  --accent: hsl(291, 65%, 55%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(235, 16%, 20%);
+  --input: hsl(235, 16%, 20%);
+  --ring: hsl(340, 100%, 65%);
+  --surface: hsl(235, 16%, 15%);
+  --surface-light: hsl(235, 16%, 20%);
+  --dark: hsl(223, 47%, 11%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-dark text-foreground font-inter antialiased;
+  }
+
+  .surface {
+    @apply bg-surface border border-surface-light;
+  }
+}
+
+@layer utilities {
+  .bg-dark {
+    background-color: var(--dark);
+  }
+  
+  .bg-surface {
+    background-color: var(--surface);
+  }
+  
+  .bg-surface-light {
+    background-color: var(--surface-light);
+  }
+  
+  .border-surface-light {
+    border-color: var(--surface-light);
+  }
+  
+  .font-inter {
+    font-family: var(--font-inter);
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-bounce-gentle {
+    animation: bounce 2s infinite;
+  }
+}
