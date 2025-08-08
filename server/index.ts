@@ -1,6 +1,7 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { TelegramBot } from "./telegram-bot";
 
 const app = express();
 app.use(express.json());
@@ -38,6 +39,19 @@ app.use((req, res, next) => {
 
 (async () => {
   const server = await registerRoutes(app);
+
+  // Initialize Telegram Bot if token is provided
+  if (process.env.TELEGRAM_BOT_TOKEN) {
+    try {
+      const telegramBot = new TelegramBot(process.env.TELEGRAM_BOT_TOKEN);
+      await telegramBot.start();
+    } catch (error) {
+      console.error('Failed to start Telegram bot:', error);
+      log('Web app will continue without bot integration');
+    }
+  } else {
+    log('TELEGRAM_BOT_TOKEN not provided. Skipping bot initialization.');
+  }
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;

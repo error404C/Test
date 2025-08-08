@@ -3,9 +3,14 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertUserSchema, insertTaskSchema, insertPurchaseSchema, insertAdminSettingsSchema } from "@shared/schema";
 import { z } from "zod";
+import { authenticateWebApp, requireAdmin, getCurrentUser } from "./auth";
+import type { AuthenticatedRequest } from "./auth";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // User routes
+  // Authentication routes
+  app.get("/api/auth/user", authenticateWebApp, getCurrentUser);
+
+  // User routes  
   app.post("/api/users", async (req, res) => {
     try {
       const userData = insertUserSchema.parse(req.body);

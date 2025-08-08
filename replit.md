@@ -1,6 +1,14 @@
 # Overview
 
-This is a full-stack TikTok social media booster application built with React and Express. The application allows users to earn coins by completing tasks (following accounts, liking videos), purchase social media services (followers, likes), and refer friends to earn bonuses. It includes an admin panel for managing tasks and settings, and features a complete database schema with user management, task tracking, purchases, and referral systems.
+This is a complete Telegram bot system with web interface for TikTok engagement services. Users start by joining the bot in Telegram, then access the full web application through a menu button. The system features coin-based purchases, task completion for earning coins, referral program, and admin controls. The bot handles user onboarding, verification, and notifications, while the web app provides the full interface for earning and spending coins.
+
+## Recent Changes (Aug 8, 2025)
+- Added complete Telegram bot integration with Telegraf
+- Implemented user authentication between bot and web app  
+- Created bot commands for balance, tasks, boost, referral, and admin access
+- Added channel verification flow for new users
+- Integrated web app menu button for seamless user experience
+- Setup environment variable configuration for bot token and settings
 
 # User Preferences
 
