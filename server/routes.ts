@@ -16,7 +16,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userData = insertUserSchema.parse(req.body);
       
       // Check if user already exists
-      const existingUser = await storage.getUserByTelegramId(userData.telegramId);
+      const telegramId = userData.telegramId?.toString();
+      if (!telegramId) {
+        return res.status(400).json({ message: "Telegram ID is required" });
+      }
+      
+      const existingUser = await storage.getUserByTelegramId(telegramId);
       if (existingUser) {
         return res.json(existingUser);
       }

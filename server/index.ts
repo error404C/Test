@@ -43,8 +43,13 @@ app.use((req, res, next) => {
   // Initialize Telegram Bot if token is provided
   if (process.env.TELEGRAM_BOT_TOKEN) {
     try {
+      log('Starting Telegram bot...');
       const telegramBot = new TelegramBot(process.env.TELEGRAM_BOT_TOKEN);
-      await telegramBot.start();
+      telegramBot.start().catch((err) => {
+        console.error('Bot start error:', err);
+        log('Bot initialization failed, continuing without bot');
+      });
+      log('Telegram bot initialization started');
     } catch (error) {
       console.error('Failed to start Telegram bot:', error);
       log('Web app will continue without bot integration');
